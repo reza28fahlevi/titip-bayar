@@ -10,12 +10,18 @@ const TONES = {
 };
 
 /** Badge kapsul (status, label). Selalu berisi teks agar tidak hanya mengandalkan warna. */
-export default function Badge({ tone = 'neutral', icon, children, className = '' }) {
+export default function Badge({ tone = 'neutral', icon, pulse = false, children, className = '' }) {
   return (
     <span
       className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 font-label text-label-sm ${TONES[tone]} ${className}`}
     >
-      {icon && <Icon name={icon} className="text-[14px]" />}
+      {pulse && (
+        <span aria-hidden="true" className="relative inline-flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-current" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-current" />
+        </span>
+      )}
+      {icon && !pulse && <Icon name={icon} className="text-[14px]" />}
       {children}
     </span>
   );
@@ -25,7 +31,7 @@ export default function Badge({ tone = 'neutral', icon, children, className = ''
 export function StatusBadge({ status, labelOverride }) {
   const s = STATUS[status] ?? STATUS.pending;
   return (
-    <Badge tone={s.tone} icon={s.icon}>
+    <Badge tone={s.tone} icon={s.icon} pulse={status === 'pending'}>
       {labelOverride ?? s.label}
     </Badge>
   );

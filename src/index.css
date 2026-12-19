@@ -7,95 +7,104 @@
    opacity Tailwind, contoh: bg-primary/20.
    ========================================================================== */
 @layer base {
+  /* Palet "Fresh Fintech": teal–cyan sebagai brand, aksen violet, netral slate */
   :root {
-    --primary: 0 80 80;
+    --primary: 15 118 110;
     --on-primary: 255 255 255;
-    --primary-container: 0 106 106;
-    --on-primary-container: 151 231 230;
-    --secondary: 71 99 99;
+    --primary-container: 20 184 166;
+    --on-primary-container: 4 47 46;
+    --secondary: 71 85 105;
     --on-secondary: 255 255 255;
-    --secondary-container: 201 233 232;
-    --on-secondary-container: 24 53 53;
-    --tertiary: 112 55 26;
+    --secondary-container: 204 251 241;
+    --on-secondary-container: 17 94 89;
+    --tertiary: 124 58 237;
     --on-tertiary: 255 255 255;
-    --tertiary-container: 141 78 47;
-    --on-tertiary-container: 255 207 186;
-    --error: 186 26 26;
+    --tertiary-container: 237 233 254;
+    --on-tertiary-container: 76 29 149;
+    --error: 220 38 38;
     --on-error: 255 255 255;
-    --error-container: 255 218 214;
-    --on-error-container: 147 0 10;
-    --success: 22 101 52;
+    --error-container: 254 226 226;
+    --on-error-container: 153 27 27;
+    --success: 21 128 61;
     --on-success: 255 255 255;
     --success-container: 220 252 231;
-    --on-success-container: 20 83 45;
+    --on-success-container: 22 101 52;
     --warning: 180 83 9;
     --on-warning: 255 255 255;
     --warning-container: 254 243 199;
-    --on-warning-container: 120 53 15;
-    --background: 247 250 249;
-    --on-background: 24 28 28;
-    --surface: 247 250 249;
-    --surface-dim: 215 219 218;
-    --surface-bright: 247 250 249;
+    --on-warning-container: 146 64 14;
+    --background: 245 247 250;
+    --on-background: 15 23 42;
+    --surface: 245 247 250;
+    --surface-dim: 226 232 240;
+    --surface-bright: 255 255 255;
     --surface-container-lowest: 255 255 255;
-    --surface-container-low: 241 244 243;
-    --surface-container: 235 238 238;
-    --surface-container-high: 230 233 232;
-    --surface-container-highest: 224 227 226;
-    --on-surface: 24 28 28;
-    --surface-variant: 218 229 228;
-    --on-surface-variant: 62 73 72;
-    --outline: 110 121 121;
-    --outline-variant: 190 201 200;
-    --inverse-surface: 45 49 49;
-    --inverse-on-surface: 238 241 240;
-    --inverse-primary: 132 212 211;
+    --surface-container-low: 241 245 249;
+    --surface-container: 236 240 245;
+    --surface-container-high: 226 232 240;
+    --surface-container-highest: 203 213 225;
+    --on-surface: 15 23 42;
+    --surface-variant: 226 232 240;
+    --on-surface-variant: 71 85 105;
+    --outline: 148 163 184;
+    --outline-variant: 226 232 240;
+    --inverse-surface: 15 23 42;
+    --inverse-on-surface: 241 245 249;
+    --inverse-primary: 45 212 191;
+    --brand-from: #0f766e;
+    --brand-via: #0d9488;
+    --brand-to: #06b6d4;
+    --glow: 13 148 136;
     color-scheme: light;
   }
 
   .dark {
-    --primary: 132 212 211;
-    --on-primary: 0 55 55;
-    --primary-container: 0 106 106;
-    --on-primary-container: 151 231 230;
-    --secondary: 174 204 204;
-    --on-secondary: 24 53 53;
-    --secondary-container: 47 76 75;
-    --on-secondary-container: 201 233 232;
-    --tertiary: 255 182 148;
-    --on-tertiary: 84 33 6;
-    --tertiary-container: 141 78 47;
-    --on-tertiary-container: 255 207 186;
-    --error: 255 180 171;
-    --on-error: 105 0 5;
-    --error-container: 147 0 10;
-    --on-error-container: 255 218 214;
-    --success: 134 239 172;
-    --on-success: 20 83 45;
+    --primary: 45 212 191;
+    --on-primary: 4 47 46;
+    --primary-container: 17 94 89;
+    --on-primary-container: 204 251 241;
+    --secondary: 148 163 184;
+    --on-secondary: 15 23 42;
+    --secondary-container: 19 78 74;
+    --on-secondary-container: 204 251 241;
+    --tertiary: 167 139 250;
+    --on-tertiary: 46 16 101;
+    --tertiary-container: 59 7 100;
+    --on-tertiary-container: 237 233 254;
+    --error: 248 113 113;
+    --on-error: 69 10 10;
+    --error-container: 127 29 29;
+    --on-error-container: 254 226 226;
+    --success: 74 222 128;
+    --on-success: 5 46 22;
     --success-container: 20 83 45;
     --on-success-container: 220 252 231;
-    --warning: 252 211 77;
-    --on-warning: 120 53 15;
+    --warning: 251 191 36;
+    --on-warning: 69 26 3;
     --warning-container: 120 53 15;
     --on-warning-container: 254 243 199;
-    --background: 16 20 20;
-    --on-background: 224 227 226;
-    --surface: 16 20 20;
-    --surface-dim: 16 20 20;
-    --surface-bright: 54 58 58;
-    --surface-container-lowest: 11 15 15;
-    --surface-container-low: 24 28 28;
-    --surface-container: 28 32 32;
-    --surface-container-high: 39 43 43;
-    --surface-container-highest: 49 54 53;
-    --on-surface: 224 227 226;
-    --surface-variant: 62 73 72;
-    --on-surface-variant: 190 201 200;
-    --outline: 136 147 146;
-    --outline-variant: 62 73 72;
-    --inverse-surface: 224 227 226;
-    --inverse-on-surface: 45 49 49;
-    --inverse-primary: 0 106 106;
+    --background: 8 13 17;
+    --on-background: 226 232 240;
+    --surface: 8 13 17;
+    --surface-dim: 8 13 17;
+    --surface-bright: 45 58 70;
+    --surface-container-lowest: 15 22 28;
+    --surface-container-low: 20 28 35;
+    --surface-container: 26 35 43;
+    --surface-container-high: 33 44 54;
+    --surface-container-highest: 45 58 70;
+    --on-surface: 226 232 240;
+    --surface-variant: 33 44 54;
+    --on-surface-variant: 148 163 184;
+    --outline: 100 116 139;
+    --outline-variant: 36 48 59;
+    --inverse-surface: 226 232 240;
+    --inverse-on-surface: 15 23 42;
+    --inverse-primary: 15 118 110;
+    --brand-from: #0f766e;
+    --brand-via: #0d9488;
+    --brand-to: #0891b2;
+    --glow: 45 212 191;
     color-scheme: dark;
   }
 
@@ -109,7 +118,14 @@
   }
 
   body {
-    @apply bg-surface text-on-surface font-body antialiased;
+    @apply text-on-surface font-body antialiased;
+    background-color: rgb(var(--background));
+    /* Mesh gradient halus di latar belakang */
+    background-image:
+      radial-gradient(900px 520px at 105% -8%, rgb(var(--glow) / 0.14), transparent 60%),
+      radial-gradient(760px 480px at -12% 108%, rgb(139 92 246 / 0.09), transparent 60%),
+      radial-gradient(600px 400px at 40% 120%, rgb(6 182 212 / 0.07), transparent 60%);
+    background-attachment: fixed;
   }
 
   /* Fokus keyboard yang jelas (aksesibilitas) */
@@ -148,12 +164,30 @@
 @layer components {
   /* Kartu standar (surface-container-lowest + border + shadow-sm) */
   .card {
-    @apply rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm;
+    @apply rounded-lg bg-surface-container-lowest border border-outline-variant/80 shadow-soft;
   }
   .field {
     @apply w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface
-      placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary
-      transition-colors duration-state-change;
+      placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:bg-surface-container-lowest
+      focus:ring-4 focus:ring-primary/15 transition-[border-color,box-shadow,background-color] duration-state-change;
+  }
+  /* Gradien brand (tombol utama, kartu saldo, menu aktif) */
+  .bg-brand {
+    background-image: linear-gradient(135deg, var(--brand-from) 0%, var(--brand-via) 45%, var(--brand-to) 100%);
+  }
+  .text-brand {
+    background-image: linear-gradient(135deg, var(--brand-via), var(--brand-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Efek kaca untuk header, navigasi bawah, dan bar aksi */
+  .glass {
+    @apply bg-surface-container-lowest/75 backdrop-blur-xl backdrop-saturate-150;
+  }
+  /* Kartu yang bisa diklik: sedikit terangkat saat hover */
+  .lift {
+    @apply transition-[transform,box-shadow,border-color] duration-200 ease-surface-enter hover:-translate-y-0.5 hover:shadow-lift;
   }
   .chip {
     @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md
@@ -188,6 +222,100 @@
   display: none;
 }
 
+/* ==========================================================================
+   Animasi atraktif
+   ========================================================================== */
+
+/* Anak-anak elemen .stagger muncul bergiliran (slide-up + fade) */
+.stagger > * {
+  animation: stagger-in 480ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 45ms + 60ms);
+}
+.stagger > *:nth-child(1) { --i: 0; }
+.stagger > *:nth-child(2) { --i: 1; }
+.stagger > *:nth-child(3) { --i: 2; }
+.stagger > *:nth-child(4) { --i: 3; }
+.stagger > *:nth-child(5) { --i: 4; }
+.stagger > *:nth-child(6) { --i: 5; }
+.stagger > *:nth-child(7) { --i: 6; }
+.stagger > *:nth-child(8) { --i: 7; }
+.stagger > *:nth-child(9) { --i: 8; }
+.stagger > *:nth-child(10) { --i: 9; }
+.stagger > *:nth-child(11) { --i: 10; }
+.stagger > *:nth-child(n + 12) { --i: 11; }
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Muncul saat discroll ke layar (lihat hook useReveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.2, 0, 0, 1), transform 600ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Kilau menyapu tombol bergradien saat hover */
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+.btn-shine:hover::before {
+  transform: translateX(120%);
+}
+
+/* Gradien brand yang bergerak pelan (kartu saldo) */
+.bg-brand-animated {
+  background-image: linear-gradient(120deg, var(--brand-from), var(--brand-via), var(--brand-to), var(--brand-via), var(--brand-from));
+  background-size: 300% 300%;
+  animation: gradient-pan 12s ease-in-out infinite;
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Bar sisa waktu pada toast */
+@keyframes progress-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* Confetti di layar pembayaran berhasil */
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-burst 1500ms cubic-bezier(0.15, 0.6, 0.35, 1) forwards;
+}
+@keyframes confetti-burst {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(0.6); }
+  25% { opacity: 1; transform: translate3d(calc(var(--dx) * 0.6), var(--up), 0) rotate(calc(var(--rot) * 0.4)) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(0.9); }
+}
+
+/* Kartu interaktif: efek tekan di layar sentuh */
+.press {
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.press:active {
+  transform: scale(0.96);
+}
+
 /* Hormati preferensi pengguna yang tidak ingin animasi */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -195,8 +323,16 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .confetti-piece {
+    display: none;
   }
 }
 
@@ -226,7 +362,7 @@
     border-color: #bbb !important;
   }
   .receipt .print-accent {
-    background: #005050 !important;
+    background: #0f766e !important;
     color: #fff !important;
   }
   .no-print {

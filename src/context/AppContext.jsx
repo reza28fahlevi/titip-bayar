@@ -20,8 +20,8 @@ const STATE_VERSION = 1;
 export const initialState = {
   version: STATE_VERSION,
   user: {
-    name: 'Budi Santoso',
-    email: 'budi@mail.com',
+    name: 'Ahmad Reza Fahlevi',
+    email: 'reza@mail.com',
     phone: '081234567890',
     isLoggedIn: true,
   },
@@ -30,6 +30,16 @@ export const initialState = {
   paidBills: { pln: {}, pdam: {}, internet: {}, seminar: {}, spp: {} },
   settings: { hideBalance: false },
 };
+
+/** Akun bawaan versi lama; jika masih tersimpan apa adanya, diganti ke akun bawaan baru. */
+const LEGACY_DEFAULT_USER = { name: 'Budi Santoso', email: 'budi@mail.com' };
+
+function migrateUser(user = {}) {
+  const isLegacyDefault = user.name === LEGACY_DEFAULT_USER.name && user.email === LEGACY_DEFAULT_USER.email;
+  return isLegacyDefault
+    ? { ...user, name: initialState.user.name, email: initialState.user.email }
+    : user;
+}
 
 /** Membaca state dari localStorage. Jika rusak, kembali ke state awal. */
 function loadState() {
@@ -44,7 +54,7 @@ function loadState() {
         ...initialState,
         ...saved,
         version: STATE_VERSION,
-        user: { ...initialState.user, ...saved.user },
+        user: { ...initialState.user, ...migrateUser(saved.user) },
         paidBills: { ...initialState.paidBills, ...saved.paidBills },
         settings: { ...initialState.settings, ...saved.settings },
       },

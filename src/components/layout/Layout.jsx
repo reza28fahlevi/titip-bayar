@@ -28,8 +28,8 @@ export default function Layout() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1 px-4 pb-28 pt-5 outline-none sm:px-6 lg:p-6">
-          <div key={pathname.split('/')[1]} className="mx-auto max-w-6xl animate-fade-in">
+        <main id="main" tabIndex={-1} className="flex-1 px-4 pb-32 pt-5 outline-none sm:px-6 lg:p-6">
+          <div key={pathname.split('/')[1]} className="mx-auto max-w-6xl animate-page-in">
             <Outlet />
           </div>
         </main>

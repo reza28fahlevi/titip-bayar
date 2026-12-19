@@ -42,7 +42,7 @@ export async function downloadReceiptPdf(trx) {
   let y = 10;
 
   // Kop struk
-  doc.setFillColor(0, 80, 80);
+  doc.setFillColor(15, 118, 110);
   doc.rect(0, 0, W, 18, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
@@ -95,7 +95,7 @@ export async function downloadReceiptPdf(trx) {
   doc.setFontSize(10);
   doc.setFont('helvetica', 'bold');
   doc.text('TOTAL', M, y);
-  doc.setTextColor(0, 80, 80);
+  doc.setTextColor(15, 118, 110);
   doc.text(total, W - M, y, { align: 'right' });
   y += 8;
   doc.setFontSize(7);

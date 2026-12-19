@@ -9,6 +9,7 @@ export const promos = [
     title: 'Cashback 10% bayar PLN pakai QRIS!',
     desc: 'Berlaku untuk transaksi tagihan listrik minimal Rp100.000 selama Desember 2026.',
     to: '/tagihan/pln',
+    gradient: 'from-amber-500 via-orange-500 to-rose-500',
   },
   {
     id: 'promo-2',
@@ -16,6 +17,7 @@ export const promos = [
     title: 'Bebas biaya admin bayar SPP',
     desc: 'Bayar beberapa cicilan kuliah sekaligus lewat Saldo TitipBayar tanpa biaya tambahan.',
     to: '/kuliah',
+    gradient: 'from-violet-600 via-purple-500 to-fuchsia-500',
   },
   {
     id: 'promo-3',
@@ -23,6 +25,7 @@ export const promos = [
     title: 'Bonus kuota 2 GB isi ulang Telkomsel',
     desc: 'Khusus pembelian paket data minimal Rp50.000 di menu Pulsa & Paket.',
     to: '/pulsa?tab=paket',
+    gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
   },
   {
     id: 'promo-4',
@@ -30,6 +33,7 @@ export const promos = [
     title: 'Bayar PDAM lebih cepat sebelum tanggal 20',
     desc: 'Hindari denda keterlambatan dengan cek tagihan bulanan secara berkala.',
     to: '/tagihan/pdam',
+    gradient: 'from-sky-500 via-blue-500 to-indigo-600',
   },
 ];
 

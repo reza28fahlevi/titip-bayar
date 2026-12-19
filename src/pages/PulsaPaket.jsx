@@ -230,7 +230,7 @@ export default function PulsaPaket() {
           {/* Provider */}
           <fieldset className="flex flex-col gap-2.5">
             <legend className="mb-2.5 font-label text-label-lg text-on-surface">Provider</legend>
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6" role="radiogroup" aria-label="Provider">
+            <div className="stagger grid grid-cols-3 gap-2.5 sm:grid-cols-6" role="radiogroup" aria-label="Provider">
               {providers.map((p) => {
                 const active = providerId === p.id;
                 return (
@@ -242,7 +242,7 @@ export default function PulsaPaket() {
                     onClick={() => setProviderId(p.id)}
                     className={`relative rounded-md px-2 py-2.5 font-label text-label-md transition-colors duration-state-change ${
                       active
-                        ? 'border-2 border-primary bg-secondary-container/40 text-primary'
+                        ? 'border-2 border-primary bg-primary/[0.08] text-primary'
                         : 'border border-outline-variant text-on-surface-variant hover:border-primary'
                     }`}
                   >
@@ -274,7 +274,7 @@ export default function PulsaPaket() {
             <div id="product-tab-panel" role="tabpanel" aria-labelledby={`product-tab-${tab}`}>
               {tab === 'pulsa' ? (
                 <div className="flex flex-col gap-4">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Nominal pulsa">
+                  <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Nominal pulsa">
                     {pulsaNominals.map((n) => {
                       const active = !customMode && nominal === n;
                       return (
@@ -289,7 +289,7 @@ export default function PulsaPaket() {
                             setProductError('');
                           }}
                           className={`rounded-lg p-4 text-left transition-colors duration-state-change ${
-                            active ? 'border-2 border-primary bg-secondary-container/30' : 'border border-outline-variant hover:border-primary'
+                            active ? 'border-2 border-primary bg-primary/[0.06]' : 'border border-outline-variant hover:border-primary'
                           }`}
                         >
                           <span className="flex items-center justify-between">
@@ -311,7 +311,7 @@ export default function PulsaPaket() {
                         setProductError('');
                       }}
                       className={`flex items-center gap-2 rounded-lg p-4 text-left transition-colors duration-state-change ${
-                        customMode ? 'border-2 border-primary bg-secondary-container/30' : 'border border-dashed border-outline hover:border-primary'
+                        customMode ? 'border-2 border-primary bg-primary/[0.06]' : 'border border-dashed border-outline hover:border-primary'
                       }`}
                     >
                       <Icon name="edit" className="text-[18px] text-primary" />
@@ -341,14 +341,14 @@ export default function PulsaPaket() {
                   Masukkan nomor HP atau pilih provider untuk melihat paket data.
                 </p>
               ) : (
-                <div className="flex flex-col gap-3" role="radiogroup" aria-label={`Paket data ${provider.name}`}>
+                <div key={providerId} className="stagger flex flex-col gap-3" role="radiogroup" aria-label={`Paket data ${provider.name}`}>
                   {packages.map((p) => {
                     const active = pkgId === p.id;
                     return (
                       <label
                         key={p.id}
                         className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg p-4 transition-colors duration-state-change ${
-                          active ? 'border-2 border-primary bg-secondary-container/30' : 'border border-outline-variant hover:border-primary'
+                          active ? 'border-2 border-primary bg-primary/[0.06]' : 'border border-outline-variant hover:border-primary'
                         }`}
                       >
                         <span className="flex items-center gap-3">

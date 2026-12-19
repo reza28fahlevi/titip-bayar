@@ -274,7 +274,7 @@ function NimTab({ onPay }) {
                     <th scope="col" className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-outline-variant text-body-md">
+                <tbody className="stagger divide-y divide-outline-variant text-body-md">
                   {student.installments.map((inst, idx) => {
                     const paid = isPaid(inst);
                     const checked = selected.has(inst.id) && !paid;
@@ -283,7 +283,7 @@ function NimTab({ onPay }) {
                         key={inst.id}
                         onClick={() => !paid && toggle(inst.id)}
                         className={`${paid ? 'text-on-surface-variant' : 'cursor-pointer hover:bg-surface-container-low'} ${
-                          checked ? '!bg-secondary-container/30' : ''
+                          checked ? '!bg-primary/[0.06]' : ''
                         }`}
                       >
                         <td className="px-4 py-3">
@@ -315,7 +315,7 @@ function NimTab({ onPay }) {
             </div>
 
             {/* Mobile/tablet: card list */}
-            <ul className="divide-y divide-outline-variant lg:hidden">
+            <ul className="stagger divide-y divide-outline-variant lg:hidden">
               {student.installments.map((inst, idx) => {
                 const paid = isPaid(inst);
                 const checked = selected.has(inst.id) && !paid;
@@ -323,7 +323,7 @@ function NimTab({ onPay }) {
                   <li key={inst.id}>
                     <label
                       className={`flex items-start gap-3 px-4 py-3.5 ${paid ? 'opacity-70' : 'cursor-pointer'} ${
-                        checked ? 'bg-secondary-container/30' : ''
+                        checked ? 'bg-primary/[0.06]' : ''
                       }`}
                     >
                       <input

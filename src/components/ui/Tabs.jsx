@@ -44,8 +44,8 @@ export default function Tabs({ tabs, value, onChange, label, idPrefix = 'tab', c
             aria-controls={`${idPrefix}-panel`}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(t.id)}
-            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg transition-colors duration-state-change
-              ${selected ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'}`}
+            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg transition-all duration-state-change
+              ${selected ? 'animate-bounce-soft bg-brand text-white shadow-brand' : 'border border-outline-variant bg-surface-container-lowest/80 text-on-surface-variant hover:border-primary/40 hover:text-on-surface active:scale-95'}`}
           >
             {t.icon && <Icon name={t.icon} className="text-[18px]" />}
             {t.label}

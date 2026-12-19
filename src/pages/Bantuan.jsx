@@ -61,14 +61,14 @@ export default function Bantuan() {
         {list.length === 0 ? (
           <EmptyState icon="search_off" title="Pertanyaan tidak ditemukan" message="Coba kata kunci lain atau hubungi CS kami." />
         ) : (
-          <div className="divide-y divide-outline-variant overflow-hidden rounded-md border border-outline-variant">
+          <div className="stagger divide-y divide-outline-variant overflow-hidden rounded-md border border-outline-variant">
             {list.map((f, i) => (
               <details key={f.id} open={i === 0} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-title text-title-md text-on-surface hover:bg-surface-container-low">
                   {f.q}
                   <Icon name="expand_more" className="text-[22px] text-on-surface-variant transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="px-4 pb-4 text-body-md text-on-surface-variant">
+                <div className="animate-slide-up px-4 pb-4 text-body-md text-on-surface-variant">
                   {f.steps ? (
                     <ol className="list-decimal space-y-1 pl-5">
                       {f.steps.map((s) => (

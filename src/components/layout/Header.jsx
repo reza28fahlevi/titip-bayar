@@ -38,18 +38,18 @@ function AccountMenu() {
         aria-expanded={open}
         aria-label={`Menu akun ${firstName}`}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-2 rounded-full bg-surface-container-low py-1.5 pl-1.5 pr-1.5 text-on-surface hover:bg-surface-container-high sm:pr-3"
+        className="group/acc inline-flex items-center gap-2 rounded-full border border-outline-variant/70 bg-surface-container-lowest/70 py-1 pl-1 pr-1 text-on-surface hover:bg-surface-container-high sm:pr-3"
       >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary font-label text-label-md text-on-primary">
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 font-label transition-transform duration-300 group-hover/acc:rotate-[-8deg] group-hover/acc:scale-110 text-label-md font-bold text-white">
           {user.isLoggedIn ? initials(user.name) : <Icon name="person" className="text-[18px]" />}
         </span>
         <span className="hidden font-label text-label-lg sm:inline">{firstName}</span>
-        <Icon name="expand_more" className="hidden text-[18px] text-on-surface-variant sm:inline-block" />
+        <Icon name="expand_more" className={`hidden text-[18px] text-on-surface-variant transition-transform duration-200 sm:inline-block ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-12 z-40 w-56 animate-scale-in overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest py-1.5 shadow-lg"
+          className="absolute right-0 top-12 z-40 w-56 animate-scale-in overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest py-1.5 shadow-float"
         >
           <div className="border-b border-outline-variant px-4 pb-2.5 pt-1.5">
             <p className="font-label text-label-lg text-on-surface">{user.isLoggedIn ? user.name : 'Belum masuk'}</p>
@@ -86,7 +86,7 @@ export default function Header() {
   const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate('/'));
 
   return (
-    <header className="no-print sticky top-0 z-20 border-b border-outline-variant bg-surface/95 px-4 py-3 backdrop-blur sm:px-6 sm:py-3.5">
+    <header className="no-print glass sticky top-0 z-20 border-b border-outline-variant/60 px-4 py-3 sm:px-6 sm:py-3.5">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {sub && (
@@ -94,24 +94,24 @@ export default function Header() {
               type="button"
               onClick={goBack}
               aria-label="Kembali"
-              className="-ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high lg:hidden"
+              className="-ml-2 inline-flex h-10 w-10 shrink-0 animate-slide-in-left items-center justify-center rounded-full text-on-surface transition-transform hover:bg-surface-container-high active:-translate-x-0.5 lg:hidden"
             >
               <Icon name="arrow_back" />
             </button>
           )}
           {/* Logo kecil di mobile pada halaman utama */}
           {!sub && (
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary lg:hidden">
-              <Icon name="account_balance_wallet" className="text-[18px]" />
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-brand text-white shadow-brand lg:hidden">
+              <Icon name="account_balance_wallet" fill className="text-[19px]" />
             </span>
           )}
           {isHome ? (
-            <h1 className="flex items-center gap-2 truncate font-headline text-title-lg text-on-surface sm:text-headline-md">
+            <h1 className="flex items-center gap-2 truncate font-headline text-title-lg font-extrabold tracking-tight text-on-surface sm:text-headline-md">
               Hai, {firstName}
-              <Icon name="waving_hand" className="text-[22px] text-primary" />
+              <span className="inline-block origin-[70%_80%] animate-wave" aria-hidden="true">👋</span>
             </h1>
           ) : (
-            <h1 className="truncate font-headline text-title-lg text-on-surface sm:text-headline-md">{title}</h1>
+            <h1 className="truncate font-headline text-title-lg font-extrabold tracking-tight text-on-surface sm:text-headline-md"><span key={title} className="inline-block animate-slide-in-right">{title}</span></h1>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">

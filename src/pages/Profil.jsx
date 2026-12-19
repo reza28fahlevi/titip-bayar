@@ -53,7 +53,7 @@ function ProfileForm({ initial, submitLabel, onSubmit, loading, formId }) {
         onBlur={blur('name')}
         error={touched.name ? errors.name : ''}
         autoComplete="name"
-        placeholder="Budi Santoso"
+        placeholder="Ahmad Reza Fahlevi"
       />
       <TextField
         id={`${formId}-email`}
@@ -193,7 +193,7 @@ export default function Profil() {
             Pengaturan Akun & Aplikasi
           </h2>
         </div>
-        <ul className="divide-y divide-outline-variant">
+        <ul className="stagger divide-y divide-outline-variant">
           <li>
             <button type="button" className={rowCls} onClick={() => setEditOpen(true)}>
               <span className="flex items-center gap-3 font-label text-label-lg text-on-surface">

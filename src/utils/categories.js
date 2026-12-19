@@ -8,16 +8,17 @@ import {
 } from './validators';
 
 export const CATEGORIES = {
-  pln: { id: 'pln', label: 'PLN', title: 'Tagihan Listrik PLN', icon: 'bolt' },
-  pdam: { id: 'pdam', label: 'PDAM', title: 'Tagihan Air PDAM', icon: 'water_drop' },
-  internet: { id: 'internet', label: 'Internet', title: 'Tagihan Internet', icon: 'language' },
-  seminar: { id: 'seminar', label: 'Seminar/Event', title: 'Tiket Seminar/Event', icon: 'mic' },
-  spp: { id: 'spp', label: 'SPP Kuliah', title: 'Biaya Kuliah / SPP', icon: 'school' },
-  pulsa: { id: 'pulsa', label: 'Pulsa', title: 'Isi Pulsa', icon: 'smartphone' },
-  paket: { id: 'paket', label: 'Paket Data', title: 'Paket Data', icon: 'cell_tower' },
+  pln: { id: 'pln', label: 'PLN', title: 'Tagihan Listrik PLN', icon: 'bolt', tone: 'amber', hex: '#f59e0b' },
+  pdam: { id: 'pdam', label: 'PDAM', title: 'Tagihan Air PDAM', icon: 'water_drop', tone: 'sky', hex: '#0ea5e9' },
+  internet: { id: 'internet', label: 'Internet', title: 'Tagihan Internet', icon: 'wifi', tone: 'indigo', hex: '#6366f1' },
+  seminar: { id: 'seminar', label: 'Seminar/Event', title: 'Tiket Seminar/Event', icon: 'confirmation_number', tone: 'pink', hex: '#ec4899' },
+  spp: { id: 'spp', label: 'SPP Kuliah', title: 'Biaya Kuliah / SPP', icon: 'school', tone: 'violet', hex: '#8b5cf6' },
+  pulsa: { id: 'pulsa', label: 'Pulsa', title: 'Isi Pulsa', icon: 'smartphone', tone: 'emerald', hex: '#10b981' },
+  paket: { id: 'paket', label: 'Paket Data', title: 'Paket Data', icon: 'signal_cellular_alt', tone: 'orange', hex: '#f97316' },
 };
 
-export const getCategory = (id) => CATEGORIES[id] ?? { id, label: id, title: id, icon: 'receipt_long' };
+export const getCategory = (id) =>
+  CATEGORIES[id] ?? { id, label: id, title: id, icon: 'receipt_long', tone: 'slate', hex: '#64748b' };
 
 /** Konfigurasi form "Cek Tagihan" untuk setiap tab di halaman Bayar Tagihan. */
 export const BILL_FORMS = {

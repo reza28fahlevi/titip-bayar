@@ -64,7 +64,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
   return createPortal(
     <div className="no-print fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 animate-fade-in bg-black/45"
+        className="absolute inset-0 animate-fade-in bg-slate-950/50 backdrop-blur-sm"
         onClick={dismissible ? onClose : undefined}
         aria-hidden="true"
       />
@@ -75,7 +75,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         className={`relative flex max-h-[92vh] w-full ${width} animate-sheet-up flex-col overflow-hidden rounded-t-xl border border-outline-variant
-          bg-surface-container-lowest shadow-xl sm:animate-scale-in sm:rounded-lg`}
+          bg-surface-container-lowest shadow-float sm:animate-scale-in sm:rounded-xl`}
       >
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-outline-variant sm:hidden" aria-hidden="true" />
         {title && (

@@ -3,6 +3,7 @@
  * kartu (mobile), paginasi, ekspor CSV, dan hapus semua riwayat.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import CategoryIcon from '../components/ui/CategoryIcon';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
@@ -223,7 +224,7 @@ export default function Riwayat() {
       ) : (
         <>
           {/* Statistik */}
-          <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Ringkasan transaksi">
+          <section className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Ringkasan transaksi">
             {[
               ['Total keluar', formatRupiah(stats.spent), 'text-on-surface'],
               ['Jumlah transaksi', stats.count, 'text-on-surface'],
@@ -311,7 +312,7 @@ export default function Riwayat() {
                         <th scope="col" className="px-4 py-3 text-center">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-outline-variant text-body-md">
+                    <tbody className="stagger divide-y divide-outline-variant text-body-md">
                       {pageRows.map((t) => {
                         const [label, id] = trxShortLabel(t);
                         return (
@@ -323,8 +324,8 @@ export default function Riwayat() {
                             <td className="px-4 py-3.5 font-mono text-mono-md">{t.id}</td>
                             <td className="whitespace-nowrap px-3 py-3.5 tabular-nums">{formatShortDateTime(t.paidAt ?? t.createdAt)}</td>
                             <td className="px-3 py-3.5">
-                              <span className="inline-flex items-center gap-2">
-                                <Icon name={getCategory(t.category).icon} className="text-[18px] text-primary" />
+                              <span className="inline-flex items-center gap-2.5">
+                                <CategoryIcon category={t.category} size="sm" />
                                 {label} <span className="font-mono text-mono-md text-on-surface-variant">{id}</span>
                               </span>
                             </td>
@@ -355,13 +356,11 @@ export default function Riwayat() {
                   {groups.map(([month, list]) => (
                     <div key={month}>
                       <h3 className="bg-surface-container-low px-4 py-2 font-label text-label-md text-on-surface-variant">{month}</h3>
-                      <ul className="divide-y divide-outline-variant">
+                      <ul className="stagger divide-y divide-outline-variant">
                         {list.map((t) => (
                           <li key={t.id}>
                             <Link to={`/riwayat/${t.id}`} className="flex items-start gap-3 px-4 py-3.5 hover:bg-surface-container-low">
-                              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
-                                <Icon name={getCategory(t.category).icon} />
-                              </span>
+                              <CategoryIcon category={t.category} />
                               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                                 <span className="truncate font-label text-label-lg text-on-surface">{t.title}</span>
                                 <span className="truncate text-label-sm text-on-surface-variant">

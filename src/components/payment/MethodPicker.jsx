@@ -14,7 +14,7 @@ const MethodPicker = forwardRef(function MethodPicker({ method, onMethod, bank, 
       ref={ref}
       tabIndex={-1}
       aria-describedby={errors.method ? 'method-error' : undefined}
-      className={`card flex flex-col gap-4 p-5 outline-none sm:p-6 ${errors.method ? '!border-error' : ''}`}
+      className={`stagger card flex flex-col gap-4 p-5 outline-none sm:p-6 ${errors.method ? '!border-error animate-shake' : ''}`}
     >
       <legend className="sr-only">Pilih metode pembayaran</legend>
       <h2 className="font-headline text-title-lg text-on-surface" aria-hidden="true">
@@ -34,7 +34,7 @@ const MethodPicker = forwardRef(function MethodPicker({ method, onMethod, bank, 
           <div
             key={m.id}
             className={`rounded-lg transition-colors duration-state-change ${
-              selected ? 'border-2 border-primary bg-secondary-container/30' : 'border border-outline-variant hover:border-primary'
+              selected ? 'border-2 border-primary bg-primary/[0.06] shadow-[0_0_0_4px_rgb(var(--primary)/0.10)]' : 'border border-outline-variant bg-surface-container-lowest hover:border-primary/50'
             }`}
           >
             <label className="flex cursor-pointer items-center gap-3 p-4">
@@ -46,7 +46,9 @@ const MethodPicker = forwardRef(function MethodPicker({ method, onMethod, bank, 
                 onChange={() => onMethod(m.id)}
                 className="h-4 w-4 shrink-0"
               />
-              <Icon name={m.icon} className={`text-[22px] ${selected ? 'text-primary' : 'text-on-surface-variant'}`} />
+              <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] transition-colors ${selected ? 'bg-brand text-white shadow-brand' : 'bg-surface-container text-on-surface-variant'}`}>
+                <Icon name={m.icon} fill={selected} className="text-[20px]" />
+              </span>
               <span className="flex min-w-0 flex-col">
                 <span className="font-title text-title-md text-on-surface">{m.label}</span>
                 <span className="text-label-md text-on-surface-variant">

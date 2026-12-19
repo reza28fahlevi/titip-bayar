@@ -3,6 +3,7 @@
  * Alur: input ID → validasi → Cek Tagihan (loading) → rincian → PaymentFlow.
  */
 import { useEffect, useRef, useState } from 'react';
+import CategoryIcon from '../components/ui/CategoryIcon';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
@@ -49,9 +50,7 @@ function BillResult({ category, id, bill, paidRecord, onPay }) {
     <div className="flex animate-slide-up flex-col gap-5">
       <div className="flex items-center justify-between gap-3 border-b border-outline-variant pb-4">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
-            <Icon name={cat.icon} />
-          </span>
+          <CategoryIcon category={category} size="lg" />
           <h2 className="font-headline text-title-lg text-on-surface">{cat.title}</h2>
         </div>
         {paid ? (

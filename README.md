@@ -20,7 +20,7 @@ Dokumen perancangan: [rancangan.md](rancangan.md) · [rancangan-tampilan.md](ran
 | Framework UI | React 18 + Vite 5 |
 | Routing | React Router v6 (`HashRouter`, aman untuk GitHub Pages) |
 | Styling | Tailwind CSS 3 dengan token **Material Design 3** (CSS variable, light & dark) |
-| Ikon & font | Material Symbols, Wix Madefor Display, Instrument Sans, Red Hat Mono (Google Fonts) |
+| Ikon & font | Material Symbols, Plus Jakarta Sans, Red Hat Mono (Google Fonts) |
 | State | Context API + `useReducer`, disimpan otomatis ke `localStorage` |
 | QRIS | `qrcode.react` |
 | Struk PDF | `jsPDF` (dimuat hanya saat dibutuhkan) |

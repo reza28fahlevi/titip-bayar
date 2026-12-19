@@ -1,4 +1,4 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef, useEffect, useId, useRef } from 'react';
 import Icon from './Icon';
 
 /**
@@ -37,6 +37,16 @@ const TextField = forwardRef(function TextField(
 
   const border = error ? 'border-error focus:ring-error' : valid ? 'border-success' : 'border-outline-variant';
 
+  // Getarkan field setiap kali muncul pesan error baru
+  const wrapRef = useRef(null);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!error || !el) return;
+    el.classList.remove('animate-shake');
+    void el.offsetWidth; // reflow agar animasi bisa diulang
+    el.classList.add('animate-shake');
+  }, [error]);
+
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       {label && (
@@ -44,7 +54,7 @@ const TextField = forwardRef(function TextField(
           {label}
         </label>
       )}
-      <div className="relative">
+      <div ref={wrapRef} className="relative" onAnimationEnd={(e) => e.currentTarget.classList.remove('animate-shake')}>
         {leading && <span className="absolute left-3 top-1/2 -translate-y-1/2">{leading}</span>}
         {prefixText && (
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-label text-label-lg text-on-surface-variant">
@@ -76,7 +86,7 @@ const TextField = forwardRef(function TextField(
       {hasMsg && (
         <div id={msgId} className="flex items-start justify-between gap-2">
           {error ? (
-            <span className="inline-flex items-start gap-1 font-label text-label-sm text-error" role="alert">
+            <span className="inline-flex animate-slide-up items-start gap-1 font-label text-label-sm text-error" role="alert">
               <Icon name="error" className="mt-px text-[14px]" />
               {error}
             </span>
@@ -89,7 +99,7 @@ const TextField = forwardRef(function TextField(
             <span className="font-label text-label-sm tabular-nums text-on-surface-variant">{counter}</span>
           )}
           {!error && !warning && valid && (
-            <span className="inline-flex shrink-0 items-center gap-1 font-label text-label-sm text-success">
+            <span className="inline-flex shrink-0 animate-pop-in items-center gap-1 font-label text-label-sm text-success">
               <Icon name="check_circle" className="text-[14px]" />
               {validText}
             </span>

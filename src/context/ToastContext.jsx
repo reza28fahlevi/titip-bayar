@@ -26,7 +26,7 @@ export function ToastProvider({ children }) {
     ({ type = 'info', title, message, duration = 4000 }) => {
       counter.current += 1;
       const id = counter.current;
-      setToasts((list) => [...list, { id, type, title, message }].slice(-3));
+      setToasts((list) => [...list, { id, type, title, message, duration }].slice(-3));
       if (duration) setTimeout(() => dismiss(id), duration);
       return id;
     },
@@ -49,9 +49,18 @@ export function ToastProvider({ children }) {
             <div
               key={t.id}
               role={t.type === 'error' ? 'alert' : 'status'}
-              className="animate-toast-in flex items-start gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-3.5 shadow-lg"
+              className="glass relative flex animate-toast-in items-start gap-3 overflow-hidden rounded-lg border border-outline-variant/70 p-3.5 shadow-float"
             >
-              <Icon name={tone.icon} fill className={`text-[22px] ${tone.cls}`} />
+              <span className="inline-flex animate-pop-in">
+                <Icon name={tone.icon} fill className={`text-[22px] ${tone.cls}`} />
+              </span>
+              {t.duration > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-current opacity-60 ${tone.cls}`}
+                  style={{ animation: `progress-shrink ${t.duration}ms linear forwards` }}
+                />
+              )}
               <div className="min-w-0 flex-1">
                 {t.title && <p className="font-label text-label-lg text-on-surface">{t.title}</p>}
                 {t.message && <p className="text-body-md text-on-surface-variant break-words">{t.message}</p>}

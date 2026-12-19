@@ -7,25 +7,26 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Menu utama"
-      className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant bg-surface-container-low/95 backdrop-blur pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="no-print glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-xl rounded-xl border border-outline-variant/70 shadow-float lg:hidden"
     >
-      <ul className="mx-auto grid h-16 max-w-xl grid-cols-5">
+      <ul className="grid h-16 grid-cols-5 px-1">
         {MAIN_NAV.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex h-full flex-col items-center justify-center gap-0.5 font-label text-label-sm ${
-                  isActive ? 'text-on-surface' : 'text-on-surface-variant'
+                `group/nav flex h-full flex-col items-center justify-center gap-0.5 font-label text-label-sm transition-colors ${
+                  isActive ? 'text-primary' : 'text-on-surface-variant'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <span
-                    className={`inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-state-change ${
-                      isActive ? 'bg-secondary-container text-on-secondary-container' : ''
+                    key={isActive ? 'on' : 'off'}
+                    className={`inline-flex h-8 w-12 items-center justify-center rounded-full transition-all duration-state-change ${
+                      isActive ? 'animate-pop-in bg-brand text-white shadow-brand' : 'group-active/nav:scale-90'
                     }`}
                   >
                     <Icon name={item.icon} fill={isActive} className="text-[22px]" />

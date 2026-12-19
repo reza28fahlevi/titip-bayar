@@ -74,7 +74,7 @@ export default function SpendingCharts({ transactions }) {
                   datasets: [
                     {
                       data: byCategory.map(([, v]) => v),
-                      backgroundColor: byCategory.map((_, i) => PALETTE[i % PALETTE.length]),
+                      backgroundColor: byCategory.map(([c], i) => getCategory(c).hex ?? PALETTE[i % PALETTE.length]),
                       borderColor: colors.surface,
                       borderWidth: 2,
                     },
@@ -91,7 +91,7 @@ export default function SpendingCharts({ transactions }) {
               {byCategory.map(([c, v], i) => (
                 <li key={c} className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-on-surface">
-                    <span className="h-3 w-3 rounded-sm" style={{ background: PALETTE[i % PALETTE.length] }} />
+                    <span className="h-3 w-3 rounded-full" style={{ background: getCategory(c).hex ?? PALETTE[i % PALETTE.length] }} />
                     {getCategory(c).label}
                   </span>
                   <span className="tabular-nums text-on-surface-variant">
@@ -116,7 +116,8 @@ export default function SpendingCharts({ transactions }) {
                 {
                   data: byMonth.map((m) => m.total),
                   backgroundColor: byMonth.map((_, i) => (i === byMonth.length - 1 ? colors.primary : colors.soft)),
-                  borderRadius: 6,
+                  borderRadius: 10,
+                  borderSkipped: false,
                   maxBarThickness: 32,
                 },
               ],
