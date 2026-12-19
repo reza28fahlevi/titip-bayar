@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan / FAQ — TitipBayar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005050',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#006A6A',
+        'light-on-primary-container': '#97E7E6',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E9E8',
+        'light-on-secondary-container': '#183535',
+        'light-tertiary': '#70371A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8D4E2F',
+        'light-on-tertiary-container': '#FFCFBA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#006A6A',
+        'dark-on-primary-container': '#97E7E6',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#2F4C4B',
+        'dark-on-secondary-container': '#C9E9E8',
+        'dark-tertiary': '#FFB694',
+        'dark-on-tertiary': '#542106',
+        'dark-tertiary-container': '#8D4E2F',
+        'dark-on-tertiary-container': '#FFCFBA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#006A6A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Desktop (240px fixed) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">TitipBayar</span>
+        </div>
+
+        <nav aria-label="Menu utama">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-1">
+            <li><a href="#beranda" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span data-design-text-token="label-lg">Beranda</span></a></li>
+            <li><a href="#tagihan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg">Tagihan</span></a></li>
+            <li><a href="#kuliah" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span data-design-text-token="label-lg">Kuliah</span></a></li>
+            <li><a href="#pulsa" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">smartphone</span><span data-design-text-token="label-lg">Pulsa</span></a></li>
+            <li><a href="#riwayat" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span><span data-design-text-token="label-lg">Riwayat</span></a></li>
+          </ul>
+        </nav>
+
+        <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+
+        <nav aria-label="Pengaturan dan bantuan">
+          <ul class="flex flex-col gap-1">
+            <li><a href="#profil" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span data-design-text-token="label-lg">Profil</span></a></li>
+            <li><a href="#bantuan" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border-l-4 border-light-primary dark:border-dark-primary font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">help</span><span data-design-text-token="label-lg">Bantuan</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="p-3.5 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Saldo</p>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-0.5">Rp5.000.000</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-6 py-3.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Bantuan / FAQ</h1>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah tema" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 2/3: Search + Chips + FAQ Accordion -->
+          <section class="lg:col-span-8 flex flex-col gap-5">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="text" placeholder="Cari pertanyaan..." class="w-full pl-11 pr-4 py-3 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Semua</button>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Pembayaran</button>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">SPP</button>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Pulsa</button>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant shadow-sm">
+              <details open class="p-5">
+                <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Bagaimana cara bayar tagihan listrik PLN?</summary>
+                <ol class="mt-3 list-decimal list-inside text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col gap-1">
+                  <li>Buka menu Tagihan lalu pilih tab PLN.</li>
+                  <li>Masukkan 12 digit ID pelanggan atau pilih nomor contoh yang tersedia.</li>
+                  <li>Klik Cek Tagihan untuk melihat rincian dan lanjutkan pembayaran.</li>
+                </ol>
+              </details>
+              <details class="p-5">
+                <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Berapa lama kode QRIS berlaku?</summary>
+                <p class="mt-3 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Kode QRIS berlaku selama 5 menit sejak dibuat. Jika kedaluwarsa, Anda dapat menekan tombol Buat QR Baru.</p>
+              </details>
+              <details class="p-5">
+                <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Bisa bayar beberapa cicilan SPP sekaligus?</summary>
+                <p class="mt-3 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ya, di menu Biaya Kuliah / SPP Anda dapat mencentang beberapa cicilan yang belum lunas sekaligus sebelum menekan tombol Bayar.</p>
+              </details>
+              <details class="p-5">
+                <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Bagaimana cara mencetak struk pembayaran?</summary>
+                <p class="mt-3 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Buka transaksi dari menu Riwayat, lalu gunakan tombol Cetak atau Unduh PDF pada halaman Detail Transaksi.</p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Right 1/3: Test Data + Contact -->
+          <aside class="lg:col-span-4 flex flex-col gap-5">
+            <section class="p-5 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">assignment</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">Data Uji Coba</h2>
+              </div>
+              <dl class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-md">
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">PLN</dt><dd class="font-mono text-mono-md">532101234567</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">PDAM</dt><dd class="font-mono text-mono-md">1002003001</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Internet</dt><dd class="font-mono text-mono-md">122334455667</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Seminar</dt><dd class="font-mono text-mono-md">SMNR2026A01</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">NIM</dt><dd class="font-mono text-mono-md">202310000001</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Kode SPP</dt><dd class="font-mono text-mono-md">986248962486438</dd></div>
+                <div class="py-2 flex justify-between"><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">No. HP</dt><dd class="font-mono text-mono-md">081234567890</dd></div>
+              </dl>
+            </section>
+
+            <section class="p-5 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">Masih butuh bantuan?</h2>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span>Chat CS</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span>Email</span>
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeToggle && themeIcon) {
+        themeToggle.addEventListener('click', function () {
+          const isDark = document.documentElement.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

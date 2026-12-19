@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: titip-bayar:latest
+    container_name: titip-bayar
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

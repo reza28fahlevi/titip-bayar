@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Token warna (Material 3) — nilai RGB tanpa koma agar bisa dipakai dengan
+   opacity Tailwind, contoh: bg-primary/20.
+   ========================================================================== */
+@layer base {
+  :root {
+    --primary: 0 80 80;
+    --on-primary: 255 255 255;
+    --primary-container: 0 106 106;
+    --on-primary-container: 151 231 230;
+    --secondary: 71 99 99;
+    --on-secondary: 255 255 255;
+    --secondary-container: 201 233 232;
+    --on-secondary-container: 24 53 53;
+    --tertiary: 112 55 26;
+    --on-tertiary: 255 255 255;
+    --tertiary-container: 141 78 47;
+    --on-tertiary-container: 255 207 186;
+    --error: 186 26 26;
+    --on-error: 255 255 255;
+    --error-container: 255 218 214;
+    --on-error-container: 147 0 10;
+    --success: 22 101 52;
+    --on-success: 255 255 255;
+    --success-container: 220 252 231;
+    --on-success-container: 20 83 45;
+    --warning: 180 83 9;
+    --on-warning: 255 255 255;
+    --warning-container: 254 243 199;
+    --on-warning-container: 120 53 15;
+    --background: 247 250 249;
+    --on-background: 24 28 28;
+    --surface: 247 250 249;
+    --surface-dim: 215 219 218;
+    --surface-bright: 247 250 249;
+    --surface-container-lowest: 255 255 255;
+    --surface-container-low: 241 244 243;
+    --surface-container: 235 238 238;
+    --surface-container-high: 230 233 232;
+    --surface-container-highest: 224 227 226;
+    --on-surface: 24 28 28;
+    --surface-variant: 218 229 228;
+    --on-surface-variant: 62 73 72;
+    --outline: 110 121 121;
+    --outline-variant: 190 201 200;
+    --inverse-surface: 45 49 49;
+    --inverse-on-surface: 238 241 240;
+    --inverse-primary: 132 212 211;
+    color-scheme: light;
+  }
+
+  .dark {
+    --primary: 132 212 211;
+    --on-primary: 0 55 55;
+    --primary-container: 0 106 106;
+    --on-primary-container: 151 231 230;
+    --secondary: 174 204 204;
+    --on-secondary: 24 53 53;
+    --secondary-container: 47 76 75;
+    --on-secondary-container: 201 233 232;
+    --tertiary: 255 182 148;
+    --on-tertiary: 84 33 6;
+    --tertiary-container: 141 78 47;
+    --on-tertiary-container: 255 207 186;
+    --error: 255 180 171;
+    --on-error: 105 0 5;
+    --error-container: 147 0 10;
+    --on-error-container: 255 218 214;
+    --success: 134 239 172;
+    --on-success: 20 83 45;
+    --success-container: 20 83 45;
+    --on-success-container: 220 252 231;
+    --warning: 252 211 77;
+    --on-warning: 120 53 15;
+    --warning-container: 120 53 15;
+    --on-warning-container: 254 243 199;
+    --background: 16 20 20;
+    --on-background: 224 227 226;
+    --surface: 16 20 20;
+    --surface-dim: 16 20 20;
+    --surface-bright: 54 58 58;
+    --surface-container-lowest: 11 15 15;
+    --surface-container-low: 24 28 28;
+    --surface-container: 28 32 32;
+    --surface-container-high: 39 43 43;
+    --surface-container-highest: 49 54 53;
+    --on-surface: 224 227 226;
+    --surface-variant: 62 73 72;
+    --on-surface-variant: 190 201 200;
+    --outline: 136 147 146;
+    --outline-variant: 62 73 72;
+    --inverse-surface: 224 227 226;
+    --inverse-on-surface: 45 49 49;
+    --inverse-primary: 0 106 106;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Atribut hidden harus selalu menang atas kelas display (flex/grid) */
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+
+  /* Fokus keyboard yang jelas (aksesibilitas) */
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: rgb(var(--primary));
+  }
+}
+
+/* Ikon Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  overflow: hidden;
+  vertical-align: middle;
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+}
+
+@layer components {
+  /* Kartu standar (surface-container-lowest + border + shadow-sm) */
+  .card {
+    @apply rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm;
+  }
+  .field {
+    @apply w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface
+      placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary
+      transition-colors duration-state-change;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md
+      border transition-colors duration-state-change;
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--surface-container-high));
+  border-radius: 8px;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(var(--surface-container-lowest) / 0.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Sembunyikan scrollbar horizontal pada tab yang bisa digeser */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hormati preferensi pengguna yang tidak ingin animasi */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Cetak struk — hanya elemen .receipt yang tampil saat window.print()
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .receipt,
+  .receipt * {
+    visibility: visible;
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 480px;
+    border-color: #bbb !important;
+  }
+  .receipt .print-accent {
+    background: #005050 !important;
+    color: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
